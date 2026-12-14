@@ -1,6 +1,6 @@
 # Physique · Product roadmap
 
-Updated 13 December 2026 · Last release identified in the planning records — v0.17.1 (24 September 2026)
+Updated 14 December 2026 · Last release identified in the planning records — v0.17.1 (24 September 2026)
 
 **Current focus** — Phase 3 covers training progression, analysis, projections and data portability. No next release or priority order has been assigned.
 
@@ -27,12 +27,27 @@ The initial statuses come from earlier planning conversations, release notes and
 
 | ID | Feature | Status | Release or evidence |
 | --- | --- | --- | --- |
-| PHY-001 | Apply progression rules to individual exercises | Planned | — |
-| PHY-002 | Recommend progressive overload using recorded performance | Planned | — |
+| PHY-001 | Set exercise-specific rep ranges, load increments and target reps in reserve (RIR) | Planned | — |
+| PHY-002 | Recommend reps or weight from comparable sets, technique and RIR. Explain each suggestion and allow overrides | Planned | — |
 | PHY-003 | Analyse training volume across sessions | Planned | — |
 | PHY-004 | Plan deloads | Planned | — |
 | PHY-005 | Project future physique measurements and progress towards goal targets | Planned | — |
 | PHY-006 | Export and reimport personal data | Planned | — |
+| PHY-067 | Track completion of a rolling training cycle independently of calendar weeks | Planned | — |
+| PHY-068 | Schedule multiple sessions per day and switch between standard, competition and travel weeks | Planned | — |
+| PHY-069 | Log time, distance, intervals and loads for conditioning, carries and mobility | Planned | — |
+| PHY-070 | Review each training block against baseline, the previous block and goals every four weeks by default | Planned | — |
+| PHY-071 | Prepare for an event with a countdown, training phases, target splits and repeatable benchmarks | Planned | — |
+
+### How the training features should work
+
+**Scheduling (PHY-067–068).** A five-session lifting cycle can take eight or nine days. Moving a lift keeps its exercises, sets, rep targets and progression history. A class, practice or match can share a date with a lift. Completing one leaves the other open. Preview conflicts before switching templates and carry unfinished lifts forward once, without stacking missed work or changing completed sessions.
+
+**Progression (PHY-001–004).** For four sets of 6–10, suggest more reps at the current load until all four sets reach ten with controlled technique and the prescribed effort. Then suggest the configured weight increment and restart within range. Show the previous sets and the reason for the recommendation. Flag missing effort data or repeated declines for review before increasing load or suggesting a deload.
+
+**Block reviews (PHY-070).** Let the athlete change the review interval. Show completed versus planned sessions, volume per cycle and per week, comparable strength results, measurements and conditioning benchmarks. Include optional notes on recovery, mobility and discomfort. Distinguish missing data from a plateau. Save the athlete’s decision to continue, adjust or deload and schedule the next review. Manual reviews must work without wearables or readiness scores.
+
+**Event preparation (PHY-069, PHY-071).** Record timed holds, distances and repeat intervals directly. Build an ordered course with runs, stations, loads and transitions. Compare target and actual splits, including fresh versus fatigued efforts. Show time gained or lost per segment and total margin against the goal. Label estimates separately from race results and flag untested segments. Keep individual schedules, check-ins and results private.
 
 ## Items to verify
 
@@ -150,4 +165,5 @@ Resolve PHY-011 before committing to the integration. The remaining items depend
 
 | Date | Change |
 | --- | --- |
+| 14 Dec 2026 | Clarified PHY-001–002 and added PHY-067–071 for flexible scheduling, timed training, recurring reviews and event preparation. |
 | 13 Dec 2026 | Consolidated PHY-001 through PHY-066 from the original phases and subsequent releases. Grouped related features and merged overlapping projections and trend entries. Separated 14 unconfirmed ideas from agreed work. |
