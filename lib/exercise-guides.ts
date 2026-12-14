@@ -15,4 +15,23 @@ const guides:Record<string,ExerciseGuide>={
 
 // Unknown custom exercises must not display generic text as a completed guide.
 export const exerciseGuides:Readonly<Record<string,ExerciseGuide>>={...additionalExerciseGuides,...guides};
-export function getExerciseGuide(exercise:Exercise):ExerciseGuide|undefined{return exerciseGuides[exercise.id];}
+function isCardGuide(value: unknown): value is ExerciseGuide {
+  if (!value || typeof value !== "object") return false;
+  const fields = value as Record<string, unknown>;
+  // Private card guides are text only. Never load an image URL from card data.
+  return fields.image === undefined &&
+    typeof fields.summary === "string" && fields.summary.trim().length > 0 &&
+    ["primary", "secondary", "setup", "steps", "cues", "mistakes", "substitutions"].every(key => {
+      const list = fields[key];
+      return Array.isArray(list) && list.length > 0 &&
+        list.every(line => typeof line === "string" && line.trim().length > 0);
+    });
+}
+
+export function getExerciseGuide(exercise: Exercise): ExerciseGuide | undefined {
+  if (Object.prototype.hasOwnProperty.call(exerciseGuides, exercise.id)) {
+    return exerciseGuides[exercise.id];
+  }
+  const guide = (exercise as Exercise & { customGuide?: unknown }).customGuide;
+  return isCardGuide(guide) ? guide : undefined;
+}
